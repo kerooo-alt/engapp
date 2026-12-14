@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zootopia English — английский по мультфильму «Zootopia»</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦊</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* цвета */
+:root{
+  --teal:#6cc0d0;
+  --teal-dark:#2b8ca3;
+  --teal-deep:#1f6d80;
+  --ink:#22303c;
+  --muted:#6b7a86;
+  --bg:#f6fafb;
+  --card:#fbfdfe;
+  --sand:#d6bc85;
+  --sand-dark:#b98f3e;
+  --purple:#b48ed9;
+  --purple-dark:#8f62c9;
+  --ok:#3fa06a;
+  --err:#d66b6b;
+  --line:#dfe9ec;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Manrope',Segoe UI,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+section{scroll-margin-top:90px}
+h1,h2,h3,h4{line-height:1.25}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* шапка */
+.site-header{position:sticky;top:0;z-index:60;background:#f8fbfc;transition:box-shadow .25s}
+.site-header.scrolled{box-shadow:0 6px 18px -8px rgba(34,48,60,.18)}
+.header-in{display:flex;align-items:center;justify-content:space-between;padding:16px 4vw}
+.logo{font-weight:800;color:var(--teal-dark);font-size:19px;line-height:1.2;text-decoration:none}
+.logo span{display:block}
+.nav{display:flex;gap:6vw;justify-content:center;flex:1;padding-right:4vw}
+.nav a{color:#9aa7b0;text-decoration:none;font-size:14px;letter-spacing:.22em;font-weight:500;transition:color .2s}
+.nav a:hover{color:var(--teal-dark)}
+.burger{display:none;background:none;border:none;cursor:pointer;font-size:26px;color:var(--teal-dark)}
+
+/* главный экран */
+.hero{background:var(--teal);position:relative;min-height:calc(100vh - 78px);display:flex;align-items:center;justify-content:center;padding:48px 24px 150px;overflow:hidden}
+.levels-cards{position:relative;z-index:2;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,430px));gap:40px;width:100%;max-width:960px}
+.level-card{display:block;background:#fcfdfe;border-radius:16px;padding:30px 36px 28px;box-shadow:12px 16px 28px -8px rgba(23,52,63,.38);text-decoration:none;color:#1f2937;font-family:'PT Sans',Verdana,sans-serif;transition:transform .18s, box-shadow .18s}
+.level-card:hover{transform:translateY(-5px);box-shadow:14px 22px 32px -8px rgba(23,52,63,.46)}
+.level-card h3{font-size:25px;font-weight:400}
+.level-card .classes{font-size:28px;font-weight:400;margin-top:22px;color:#1f2937}
+.card-note{margin-top:10px;font-size:14px;line-height:1.45;color:#7b8a94;font-family:'Manrope',sans-serif}
+.card-hint{display:inline-block;margin-top:14px;font-weight:700;font-size:13px;letter-spacing:.06em;font-family:'Manrope',sans-serif}
+.level-card[data-level="A"] .card-hint{color:var(--sand-dark)}
+.level-card[data-level="B"] .card-hint{color:var(--purple-dark)}
+.curve{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:100px;display:block;z-index:3}
+
+/* маркер за заголовком */
+.hl{position:relative;z-index:0;display:inline-block;padding:4px 8px}
+.hl::before{content:"";position:absolute;z-index:-1;left:-18px;right:-18px;top:-6px;bottom:-6px;background:var(--mk) 50%/100% 100% no-repeat}
+.hl-sand{--mk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 96' preserveAspectRatio='none'%3E%3Cfilter id='f' x='-15%25' y='-15%25' width='130%25' height='130%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.028 0.09' numOctaves='4' seed='8'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='18'/%3E%3C/filter%3E%3Cpath filter='url(%23f)' fill='%23d8bd86' d='M22 30 C 60 18, 110 22, 160 18 C 210 14, 260 20, 298 26 C 306 40, 304 58, 296 70 C 250 78, 200 72, 150 76 C 100 80, 60 74, 26 68 C 16 56, 16 42, 22 30 Z'/%3E%3C/svg%3E")}
+.hl-purple{--mk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 96' preserveAspectRatio='none'%3E%3Cfilter id='f' x='-15%25' y='-15%25' width='130%25' height='130%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.04 0.14' numOctaves='4' seed='14'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='18'/%3E%3C/filter%3E%3Cpath filter='url(%23f)' fill='%23b48ed9' d='M20 28 C 70 16, 120 24, 170 18 C 220 12, 265 22, 300 28 C 308 42, 302 60, 294 72 C 245 80, 195 70, 145 78 C 95 84, 55 72, 24 66 C 14 54, 14 40, 20 28 Z'/%3E%3C/svg%3E")}
+
+/* декор на бирюзовом фоне */
+.hero-deco{position:absolute;inset:0;z-index:1;pointer-events:none}
+.hero-deco .skyline{position:absolute;left:0;right:0;bottom:0;width:100%;height:190px}
+.doodle{position:absolute;color:rgba(255,255,255,.26);animation:floaty var(--dur,8s) ease-in-out infinite var(--del,0s);transform:rotate(var(--rot,0deg))}
+.doodle svg{width:100%;height:auto;display:block;fill:currentColor}
+.sign{position:absolute;border:2px solid rgba(255,255,255,.42);background:rgba(255,255,255,.08);color:rgba(255,255,255,.7);border-radius:8px;padding:5px 12px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;transform:rotate(var(--rot,0deg));animation:floaty var(--dur,9s) ease-in-out infinite var(--del,0s);white-space:nowrap}
+@keyframes floaty{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.d-carrot{top:11%;left:6%;width:74px;--rot:-14deg;--dur:7s}
+.d-badge{top:14%;right:7%;width:66px;--rot:10deg;--dur:9s;--del:.8s}
+.d-pawpsicle{top:42%;right:4%;width:48px;--rot:14deg;--dur:8s;--del:1.4s}
+.d-paw1{top:60%;left:8%;width:46px;--rot:-22deg;--dur:10s;--del:.4s}
+.d-paw2{top:70%;right:14%;width:34px;--rot:18deg;--dur:9s;--del:2s}
+.d-paw3{top:6%;left:40%;width:28px;--rot:32deg;--dur:11s;--del:1s}
+.s-1{top:25%;left:14%;--rot:-6deg;--dur:9s}
+.s-3{top:29%;right:14%;--rot:5deg;--dur:8s;--del:.6s}
+.s-4{bottom:26%;right:6%;--rot:-4deg;--dur:11s;--del:1.8s}
+
+/* лапки за курсором */
+.paw-trail{position:fixed;z-index:80;pointer-events:none;width:26px;height:26px;color:rgba(255,255,255,.75);transform:translate(-50%,-50%) rotate(var(--r,0deg));animation:pawfade 1.05s ease-out forwards}
+.paw-trail svg{width:100%;height:100%;fill:currentColor}
+@keyframes pawfade{from{opacity:.8;transform:translate(-50%,-50%) rotate(var(--r)) scale(.7)}to{opacity:0;transform:translate(-50%,-70%) rotate(var(--r)) scale(1.2)}}
+@media(prefers-reduced-motion:reduce){.doodle,.sign,.paw-trail{animation:none}}
+
+/* секции */
+.section{padding:80px 0}
+.overline{display:block;text-align:center;color:var(--teal-dark);font-weight:700;letter-spacing:.22em;font-size:12px;text-transform:uppercase;margin-bottom:10px}
+.h2{text-align:center;font-size:clamp(24px,3.4vw,36px);font-weight:800;margin-bottom:14px}
+.lead{text-align:center;color:var(--muted);max-width:680px;margin:0 auto 44px}
+
+/* курсы */
+.pills{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
+.level-pill{padding:13px 26px;border-radius:12px;border:2px solid var(--line);background:#fff;font-family:'PT Sans',Verdana,sans-serif;font-weight:700;font-size:16px;color:var(--muted);cursor:pointer;transition:.2s}
+.level-pill[data-level="A"].active{border-color:var(--sand);background:#faf3e3;color:#7a5c1e}
+.level-pill[data-level="B"].active{border-color:var(--purple);background:#f1e9fa;color:#5d3a8f}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:34px}
+.tab{padding:10px 20px;border-radius:999px;border:1px solid var(--line);background:#fff;color:#5b6a76;font-weight:600;font-size:14px;font-family:inherit;cursor:pointer;transition:.2s}
+.tab.active{background:var(--teal-dark);border-color:var(--teal-dark);color:#fff}
+.panel{display:none;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:34px 36px}
+.panel.active{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.panel[data-level="A"]{--acc:var(--sand-dark)}
+.panel[data-level="B"]{--acc:var(--purple-dark)}
+.panel h3{font-size:22px;margin-bottom:14px}
+.scene-badge{display:inline-block;border-radius:10px;padding:8px 16px;font-size:13.5px;font-weight:600;margin-bottom:22px}
+.panel[data-level="A"] .scene-badge{background:#f6ead2;color:#7a5c1e}
+.panel[data-level="B"] .scene-badge{background:#efe6f9;color:#5d3a8f}
+.block{margin:22px 0}
+.block h4{font-size:16px;border-left:4px solid var(--acc);padding-left:12px;margin-bottom:10px}
+.block ul,.block ol{padding-left:24px;color:#41505c;font-size:15px}
+.block li{margin:6px 0}
+.callout{background:#eef6f8;border-radius:12px;padding:14px 18px;font-size:14.5px;color:#41505c;margin-top:14px}
+.callout b{color:var(--teal-deep)}
+.email-sample{background:#fff;border:1px dashed #b9d4db;border-radius:12px;padding:18px 20px;font-size:14px;color:#5b6a76;margin-top:14px;white-space:pre-line}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chip{background:#e5f4f7;color:var(--teal-deep);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600}
+
+/* упражнения */
+.exercise{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:18px 0}
+.exercise h5{font-size:15px;margin-bottom:12px;color:var(--ink)}
+.exercise p.q{margin:9px 0;font-size:15px}
+.gap-input{width:120px;border:none;border-bottom:2px dashed #7fb6c4;background:transparent;font:inherit;text-align:center;color:var(--ink);outline:none}
+.gap-input:focus{border-bottom-style:solid}
+.gap-input.correct{border-color:var(--ok);color:var(--ok);font-weight:700}
+.gap-input.wrong{border-color:var(--err);color:var(--err)}
+.check-btn{margin-top:14px;background:var(--teal-dark);color:#fff;border:none;border-radius:10px;padding:10px 22px;font-weight:700;font-size:14px;font-family:inherit;cursor:pointer}
+.check-btn:hover{background:var(--teal-deep)}
+.result{margin-left:14px;font-weight:800;font-size:14px}
+.result.good{color:var(--ok)} .result.mid{color:#c07b3a}
+.mcq{margin:16px 0}
+.mcq .qt{font-weight:600;font-size:15px;margin-bottom:8px}
+.mcq label{display:block;border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:6px 0;font-size:14px;cursor:pointer;transition:.15s}
+.mcq label:hover{background:#f2f8fa}
+.mcq label.ok{border-color:var(--ok);background:#eaf6ef}
+.mcq label.bad{border-color:var(--err);background:#fbeeee}
+.mcq input{margin-right:10px}
+details{background:#f2f8fa;border-radius:10px;padding:10px 16px;margin:8px 0;font-size:14.5px}
+summary{cursor:pointer;font-weight:700;color:var(--teal-dark)}
+details p{margin-top:8px;color:#41505c}
+.vocab{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:14px}
+.vocab .card{background:#eef7f9;border-radius:12px;padding:12px 16px;font-size:14px}
+.vocab .card b{color:var(--teal-deep);display:block}
+.vocab .card span{color:var(--muted)}
+
+/* подвал */
+footer{background:var(--ink);color:#c6d2da;padding:40px 24px;text-align:center;font-size:14px}
+footer .logo{color:#8fd3e0;margin-bottom:10px;display:inline-block}
+footer p{margin:6px auto;max-width:760px}
+footer .tiny{font-size:12px;color:#8494a0}
+
+/* мобилка */
+@media(max-width:860px){
+  .burger{display:block}
+  .nav{position:absolute;top:100%;left:0;right:0;background:#f8fbfc;flex-direction:column;gap:0;padding:10px 0;display:none;box-shadow:0 14px 22px -12px rgba(34,48,60,.2);flex:none}
+  .nav.open{display:flex}
+  .nav a{padding:13px 6vw}
+  .panel{padding:24px 20px}
+  .section{padding:56px 0}
+  .hero{min-height:auto;padding:58px 18px 150px}
+  .levels-cards{gap:18px;max-width:520px}
+  .level-card{padding:22px 24px 20px}
+  .level-card h3{font-size:22px}
+  .level-card .classes{font-size:24px;margin-top:14px}
+  .card-note{font-size:13px;margin-top:8px}
+  .card-hint{margin-top:10px}
+  .d-carrot{top:10px;left:10px;width:36px}
+  .d-paw3{top:16px;left:48%;width:22px}
+  .d-badge{top:12px;right:10px;width:34px}
+  .d-paw1,.d-paw2,.s-1,.s-3,.s-4{display:none}
+  .d-pawpsicle{top:auto;bottom:104px;right:14px;width:34px}
+  .hero-deco .skyline{height:150px;bottom:0}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header" id="top">
+  <div class="header-in">
+    <a class="logo" href="#top"><span>Zootopia</span><span>English</span></a>
+    <button class="burger" id="burger" aria-label="меню">☰</button>
+    <nav class="nav" id="nav">
+      <a href="#top">Главная</a>
+      <a href="#courses">Курсы</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <h1 class="sr-only">Zootopia English — английский язык по мультфильму «Zootopia» для 5–11 классов</h1>
+
+  <div class="hero-deco" aria-hidden="true">
+    <svg class="skyline" viewBox="0 0 1440 160" preserveAspectRatio="none">
+      <path fill="rgba(255,255,255,.10)" d="M0,160 L0,100 L60,100 L60,70 L110,70 L110,110 L170,110 L170,55 L230,55 L230,95 L300,95 L300,75 L360,75 L360,120 L430,120 L430,60 L470,60 L470,40 L510,40 L510,90 L580,90 L580,70 L650,70 L650,105 L720,105 L720,50 L790,50 L790,85 L860,85 L860,65 L930,65 L930,110 L1000,110 L1000,58 L1060,58 L1060,95 L1130,95 L1130,72 L1200,72 L1200,102 L1270,102 L1270,62 L1340,62 L1340,92 L1440,92 L1440,160 Z"/>
+      <path fill="rgba(255,255,255,.17)" d="M0,160 L0,120 L90,120 L90,95 L160,95 L160,130 L260,130 L260,100 L340,100 L340,125 L450,125 L450,90 L540,90 L540,120 L640,120 L640,100 L760,100 L760,128 L880,128 L880,96 L980,96 L980,122 L1090,122 L1090,100 L1210,100 L1210,126 L1320,126 L1320,104 L1440,104 L1440,160 Z"/>
+    </svg>
+    <span class="doodle d-carrot"><svg viewBox="0 0 64 64"><path d="M32 62 C24 46 20 34 23 25 C25 18 39 18 41 25 C44 34 40 46 32 62 Z"/><path d="M30 22 C24 14 18 10 10 8 C14 16 20 20 28 24 Z"/><path d="M34 22 C40 14 46 10 54 8 C50 16 44 20 36 24 Z"/><path d="M32 20 C30 12 30 8 32 2 C34 8 34 12 32 20 Z"/></svg></span>
+    <span class="doodle d-badge"><svg viewBox="0 0 64 64"><path fill-rule="evenodd" d="M32 3 L55 11 V29 C55 45 45 56 32 61 C19 56 9 45 9 29 V11 Z M32 18 l4.6 9.3 10.3 1.5 -7.4 7.3 1.7 10.2 -9.2 -4.8 -9.2 4.8 1.7 -10.2 -7.4 -7.3 10.3 -1.5 Z"/></svg></span>
+    <span class="doodle d-pawpsicle"><svg viewBox="0 0 64 80"><ellipse cx="32" cy="30" rx="13" ry="10"/><circle cx="16" cy="16" r="6"/><circle cx="26" cy="8" r="6"/><circle cx="38" cy="8" r="6"/><circle cx="48" cy="16" r="6"/><rect x="29" y="42" width="6" height="28" rx="3"/></svg></span>
+    <span class="doodle d-paw1"><svg viewBox="0 0 64 64"><ellipse cx="32" cy="42" rx="14" ry="11"/><circle cx="13" cy="27" r="7"/><circle cx="25" cy="16" r="7"/><circle cx="39" cy="16" r="7"/><circle cx="51" cy="27" r="7"/></svg></span>
+    <span class="doodle d-paw2"><svg viewBox="0 0 64 64"><ellipse cx="32" cy="42" rx="14" ry="11"/><circle cx="13" cy="27" r="7"/><circle cx="25" cy="16" r="7"/><circle cx="39" cy="16" r="7"/><circle cx="51" cy="27" r="7"/></svg></span>
+    <span class="doodle d-paw3"><svg viewBox="0 0 64 64"><ellipse cx="32" cy="42" rx="14" ry="11"/><circle cx="13" cy="27" r="7"/><circle cx="25" cy="16" r="7"/><circle cx="39" cy="16" r="7"/><circle cx="51" cy="27" r="7"/></svg></span>
+    <span class="sign s-1">Bunnyburrow</span>
+    <span class="sign s-3">Sahara Square</span>
+    <span class="sign s-4">Rainforest District</span>
+  </div>
+
+  <div class="levels-cards">
+    <a class="level-card" href="#courses" data-level="A">
+      <h3><span class="hl hl-sand">Уровень А</span></h3>
+      <div class="classes">5-8 классы</div>
+      <p class="card-note">Простая лексика, can / can’t, базовые времена и предлоги места.</p>
+      <span class="card-hint">Смотреть материалы →</span>
+    </a>
+    <a class="level-card" href="#courses" data-level="B">
+      <h3><span class="hl hl-purple">Уровень В</span></h3>
+      <div class="classes">9-11 классы</div>
+      <p class="card-note">Идиомы, фразовые глаголы, сарказм и скрытый подтекст.</p>
+      <span class="card-hint">Смотреть материалы →</span>
+    </a>
+  </div>
+  <svg class="curve" viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0,100 L0,55 Q720,-42 1440,55 L1440,100 Z" fill="#f6fafb"/></svg>
+</section>
+
+<section class="section" id="courses">
+  <div class="wrap">
+    <span class="overline">Разделы обучения</span>
+    <h2 class="h2">Курсы</h2>
+    <p class="lead">Выберите уровень и раздел: аудирование и говорение, письмо, грамматика, чтение и лексика. Все задания — по оригинальным репликам из «Zootopia».</p>
+
+    <div class="pills">
+      <button class="level-pill active" data-level="A">Уровень А · 5–8 классы</button>
+      <button class="level-pill" data-level="B">Уровень В · 9–11 классы</button>
+    </div>
+    <div class="tabs">
+      <button class="tab active" data-skill="listening">🎧 Аудирование и говорение</button>
+      <button class="tab" data-skill="writing">✍️ Письмо</button>
+      <button class="tab" data-skill="grammar">🧩 Грамматика</button>
+      <button class="tab" data-skill="reading">📖 Чтение и лексика</button>
+    </div>
+
+    <div class="panel" data-level="A" data-skill="listening">
+      <h3>Аудирование и говорение · уровень А</h3>
+      <span class="scene-badge">Сцена: маленькая Джуди говорит родителям о мечте стать полицейским</span>
+      <div class="block"><h4>До просмотра</h4><ul>
+        <li>Посмотрите трейлер и предположите: кем хочет стать Джуди и что ей ответят родители?</li>
+        <li>Ключевые слова: <b>bunny, farmer, police officer, dream, stage play</b> — догадайтесь о значении по контексту.</li></ul></div>
+      <div class="block"><h4>Во время просмотра</h4><ul>
+        <li>Why does Judy want to become a police officer?</li>
+        <li>How do Judy’s parents react to her wish? Why do they say she will never become one?</li>
+        <li>Does Judy believe them? What does she say about it?</li></ul></div>
+      <div class="block"><h4>После просмотра</h4><ul>
+        <li>How can you describe Judy in this scene? How can you describe Judy’s parents?</li>
+        <li>Рефлексия с опорными фразами: <i>I think Judy is… / I believe her parents…</i></li></ul>
+        <div class="callout"><b>Speaking:</b> разыграйте в парах мини-диалог «Dream talk»: расскажите партнёру о своей мечте, используя <i>can / can’t, want to, because</i>.</div></div>
+    </div>
+
+    <div class="panel" data-level="B" data-skill="listening">
+      <h3>Аудирование и говорение · уровень В</h3>
+      <span class="scene-badge">Сцены: пресс-конференция Джуди и примирение с Ником (финал фильма)</span>
+      <div class="block"><h4>До просмотра</h4><ul>
+        <li>Актуализация лексики: <b>predator, prey, apology, sincere, to betray, vulnerability</b>.</li>
+        <li>Прогноз: как может повлиять речь Джуди на её дружбу с Ником?</li></ul></div>
+      <div class="block"><h4>Во время просмотра</h4><ul>
+        <li>Who are Nick and Judy to each other in the film? In the wild? How can you describe their relationship in both situations?</li>
+        <li>What feelings did Nick have when Judy was presenting her speech about predators? Why?</li>
+        <li>What can you say about Nick's childhood?</li></ul></div>
+      <div class="block"><h4>После просмотра</h4><ul>
+        <li>Was Judy’s apology sincere? Why did she decide to reunite with the fox?</li>
+        <li>Какие невербальные сигналы выдают чувства Ника? (перестал улыбаться, отвёл взгляд, ушёл)</li></ul>
+        <div class="callout"><b>Speaking · ролевая игра «Суд над мисс Барашкис»:</b> роли адвоката, прокурора и свидетелей (Джуди, Ник, Златогрив). Речевые клише: <i>I object, Your Honor! I’d like to call attention to…</i></div></div>
+    </div>
+
+    <div class="panel" data-level="A" data-skill="writing">
+      <h3>Письмо · уровень А</h3>
+      <span class="scene-badge">Задание: ответ на электронное письмо Джуди Хоппс</span>
+      <div class="block"><h4>План ответа (отразите все пункты)</h4><ol>
+        <li>Your dream</li>
+        <li>Your parents’ opinion on your dream</li>
+        <li>Your best friend's dream</li>
+        <li>Do you and your friend dream about the same?</li></ol>
+        <div class="callout">Не забудьте приветствие (<i>Hi …</i>) и прощание (<i>Best wishes, …</i>) — так закрепляется шаблон неформального письма.</div>
+        <div class="email-sample">Hi! I’m your friend from Zootopia Police Academy. Thank you for watching Zootopia. My parents wanted me to be a farmer, but I told them I want to change the world. And now I work as a police officer and save the world from bad animals. I have found a good friend Nick Wilde. He is smart and funny. He believes in me and helps me with my tasks.
+Please write and tell me about your dream. What is your dream? Do your parents help you with it? What does your best friend dream about? Is his/her dream the same as yours?
+See you in Zootopia. Best wishes, Judy Hopps</div></div>
+    </div>
+
+    <div class="panel" data-level="B" data-skill="writing">
+      <h3>Письмо · уровень В</h3>
+      <span class="scene-badge">Задание: история о том, как вы планируете достичь мечты (или уже достигли)</span>
+      <div class="block"><h4>Критерии успешной истории</h4><ol>
+        <li>make your beginning interesting, attract your readers’ attention;</li>
+        <li>use a variety of adjectives and adverbs;</li>
+        <li>put the events in the correct chronological order;</li>
+        <li>end your story and make sure it is connected to the beginning (кольцевая композиция).</li></ol>
+        <div class="callout"><b>Подсказка:</b> опирайтесь на нарратив фильма: мечта → препятствие → помощник → достижение. Шаблона здесь нет — только критерии, как в реальном творческом письме.</div></div>
+    </div>
+
+    <div class="panel" data-level="A" data-skill="grammar">
+      <h3>Грамматика · уровень А</h3>
+      <div class="chips"><span class="chip">can / can’t</span><span class="chip">предлоги места</span><span class="chip">Present / Past / Future Simple</span><span class="chip">наречия частоты</span><span class="chip">степени сравнения</span></div>
+      <div class="exercise">
+        <h5>Упражнение 1. Вставьте can / can’t (реплики из мультфильма)</h5>
+        <p class="q">1. You <input class="gap-input" data-accept="can't|cannot|can not|can`t"> speak if you’re a mime!</p>
+        <p class="q">2. <input class="gap-input" data-accept="can"> you swim?</p>
+        <p class="q">3. I framed Lionheart, I <input class="gap-input" data-accept="can"> frame you too!</p>
+        <p class="q">4. We <input class="gap-input" data-accept="can't|cannot|can not|can`t"> even trust our own friends?!</p>
+        <p class="q">5. Are you saying that because he’s a sloth he <input class="gap-input" data-accept="can't|cannot|can not|can`t"> be fast?</p>
+        <p class="q">6. Everyone comes to Zootopia thinking they <input class="gap-input" data-accept="can"> be anything they want.</p>
+        <button class="check-btn">Проверить</button><span class="result"></span>
+      </div>
+      <div class="exercise">
+        <h5>Упражнение 2. Степени сравнения прилагательных</h5>
+        <p class="q">1. Because I am gonna make the world a <input class="gap-input" data-accept="better"> place. (good)</p>
+        <p class="q">2. You are even <input class="gap-input" data-accept="cuter"> than I thought you’d be! (cute)</p>
+        <p class="q">3. Flash is the <input class="gap-input" data-accept="fastest|the fastest"> guy in there. (fast)</p>
+        <p class="q">4. I thought this was just a missing mammal case, but it’s way <input class="gap-input" data-accept="bigger">. (big)</p>
+        <button class="check-btn">Проверить</button><span class="result"></span>
+      </div>
+    </div>
+
+    <div class="panel" data-level="B" data-skill="grammar">
+      <h3>Грамматика · уровень В</h3>
+      <div class="chips"><span class="chip">Passive Voice</span><span class="chip">Conditionals 0/1/2</span><span class="chip">Perfect tenses</span><span class="chip">phrasal verbs</span></div>
+      <div class="exercise">
+        <h5>Упражнение 1. Вставьте частицу фразового глагола по значению в скобках</h5>
+        <p class="q">1. We gave <input class="gap-input" data-accept="up"> on our dreams and we settled. (= quit)</p>
+        <p class="q">2. Watch <input class="gap-input" data-accept="out">, ’cause I’m a fox! (= be careful)</p>
+        <p class="q">3. I won’t let you <input class="gap-input" data-accept="down">. (= disappoint)</p>
+        <p class="q">4. I stood <input class="gap-input" style="width:60px" data-accept="up"> <input class="gap-input" style="width:60px" data-accept="for"> you, and you lied to me. (= defend)</p>
+        <p class="q">5. The mammal inclusion initiative is starting to pay <input class="gap-input" data-accept="off">. (= succeed)</p>
+        <p class="q">6. I’m looking <input class="gap-input" data-accept="for"> a missing mammal. (= search)</p>
+        <button class="check-btn">Проверить</button><span class="result"></span>
+      </div>
+      <div class="block"><h4>Пассивный залог: трансформация</h4>
+        <details><summary>The police have arrested Assistant Mayor Bellwether.</summary><p>Assistant Mayor Bellwether has been arrested.</p></details>
+        <details><summary>We have issued a public service announcement.</summary><p>A public service announcement has been issued.</p></details>
+        <details><summary>Prey built this city.</summary><p>This city was built by prey.</p></details>
+      </div>
+      <div class="block"><h4>Условные предложения: соберите реплику</h4>
+        <details><summary>You kiss me tomorrow, …!</summary><p>… I’ll bite your face off! (First conditional — угроза)</p></details>
+        <details><summary>You can’t speak if …!</summary><p>… you’re a mime! (Zero conditional)</p></details>
+        <details><summary>I’d lose my head …</summary><p>… if it weren’t attached to my neck. (Second conditional)</p></details>
+      </div>
+    </div>
+
+    <div class="panel" data-level="A" data-skill="reading">
+      <h3>Чтение и лексика · уровень А</h3>
+      <span class="scene-badge">Текст: Джуди подсчитывает неуплаченные налоги Ника</span>
+      <div class="callout" style="margin:0 0 18px">«Felony tax evasion. Yeeaah... two hundred dollars a day, three hundred and sixty-five days a year since you were twelve, that's two decades, so times twenty which is... one million four hundred sixty thousand — I think. I mean, I am just a <b>dumb bunny</b>, but we are good at <b>multiplying</b>. Anyway, according to your tax forms, you reported, let me see here, zero! Unfortunately, lying on a federal form is a punishable offense. Five years jail time.»</div>
+      <div class="exercise">
+        <h5>Завершите предложения точной информацией из текста</h5>
+        <p class="q">1. Nick had been making <input class="gap-input" data-accept="200|two hundred|$200|200 dollars|two hundred dollars"> a day when he was 12.</p>
+        <p class="q">2. The total summary of Nick’s taxes is <input class="gap-input" style="width:190px" data-accept="1460000|1 460 000|1,460,000|$1,460,000|one million four hundred sixty thousand">.</p>
+        <p class="q">3. Judy ironically calls herself <input class="gap-input" style="width:150px" data-accept="a dumb bunny|dumb bunny">.</p>
+        <p class="q">4. Nick is going to spend <input class="gap-input" data-accept="five years|5 years|five|5"> in jail.</p>
+        <p class="q">5. Judy thinks that bunnies are good at <input class="gap-input" data-accept="multiplying">.</p>
+        <button class="check-btn">Проверить</button><span class="result"></span>
+      </div>
+      <div class="block"><h4>Словарик сцены</h4>
+        <div class="vocab">
+          <div class="card"><b>felony</b><span>тяжкое преступление</span></div>
+          <div class="card"><b>tax evasion</b><span>уклонение от налогов</span></div>
+          <div class="card"><b>punishable offense</b><span>наказуемое правонарушение</span></div>
+          <div class="card"><b>a dumb bunny</b><span>«глупый кролик» (ироничное самоунижение)</span></div>
+          <div class="card"><b>multiplying</b><span>умножение</span></div>
+        </div></div>
+    </div>
+
+    <div class="panel" data-level="B" data-skill="reading">
+      <h3>Чтение и лексика · уровень В</h3>
+      <span class="scene-badge">Текст: саркастический монолог Ника о «типичной судьбе» провинциального кролика</span>
+      <div class="callout" style="margin:0 0 18px">«Okay. Tell me if this story sounds familiar. Naive little hick with good grades and big ideas decides, “Hey, look at me, I'm gonna move to Zootopia, where predators and prey live in harmony and sing Kumbaya!” Only to find — whoopsie — we don't all get along… And soon enough those dreams die, and our bunny sinks into emotional and literal squalor, living in a box under a bridge. Till, finally, she has no choice but to go back home with that cute fuzzy-wuzzy little tail between her legs… Be careful now, or it won't just be your dreams getting crushed.»</div>
+      <div class="exercise">
+        <h5>Тест: выберите правильный ответ (A–D)</h5>
+        <div class="mcq" data-answer="b"><div class="qt">1. What is the primary rhetorical purpose of this passage?</div>
+          <label><input type="radio" name="q1" value="a">A. To provide a factual biography of Judy’s career.</label>
+          <label><input type="radio" name="q1" value="b">B. To sarcastically outline a predictable and discouraging narrative.</label>
+          <label><input type="radio" name="q1" value="c">C. To inspire others to pursue their dreams against all odds.</label>
+          <label><input type="radio" name="q1" value="d">D. To explain the economic opportunities in Zootopia.</label></div>
+        <div class="mcq" data-answer="c"><div class="qt">2. Nick’s tone towards Judy’s dream is best described as:</div>
+          <label><input type="radio" name="q2" value="a">A. Encouraging and supportive.</label>
+          <label><input type="radio" name="q2" value="b">B. Neutral and observational.</label>
+          <label><input type="radio" name="q2" value="c">C. Dismissive and mocking.</label>
+          <label><input type="radio" name="q2" value="d">D. Curious and interested.</label></div>
+        <div class="mcq" data-answer="c"><div class="qt">3. What does the phrase “with that cute fuzzy-wuzzy little tail between her legs” imply?</div>
+          <label><input type="radio" name="q3" value="a">A. A victorious and proud return home.</label>
+          <label><input type="radio" name="q3" value="b">B. A quiet and peaceful retirement.</label>
+          <label><input type="radio" name="q3" value="c">C. A shameful and defeated return home.</label>
+          <label><input type="radio" name="q3" value="d">D. An unexpected and happy twist.</label></div>
+        <div class="mcq" data-answer="c"><div class="qt">4. The triple use of “whoopsie” serves to:</div>
+          <label><input type="radio" name="q4" value="a">A. Highlight the positive surprises of city life.</label>
+          <label><input type="radio" name="q4" value="b">B. Soften the criticism with humorous language.</label>
+          <label><input type="radio" name="q4" value="c">C. Emphasize a series of naive mistakes and setbacks.</label>
+          <label><input type="radio" name="q4" value="d">D. List the official policies of the ZPD.</label></div>
+        <div class="mcq" data-answer="b"><div class="qt">5. What is the final, implied threat Nick makes?</div>
+          <label><input type="radio" name="q5" value="a">A. Physical harm if Judy doesn’t leave the city.</label>
+          <label><input type="radio" name="q5" value="b">B. Ruin of more than just Judy’s dreams.</label>
+          <label><input type="radio" name="q5" value="c">C. Arrest for improper meter maid duties.</label>
+          <label><input type="radio" name="q5" value="d">D. Ensuring Judy can never become a carrot farmer.</label></div>
+        <button class="check-btn">Проверить</button><span class="result"></span>
+      </div>
+      <div class="block"><h4>Идиомы Зверополиса</h4>
+        <div class="vocab">
+          <div class="card"><b>the elephant in the room</b><span>очевидная проблема, о которой молчат</span></div>
+          <div class="card"><b>hold your horse tails</b><span>не торопись</span></div>
+          <div class="card"><b>rat race</b><span>изнурительная погоня за успехом</span></div>
+          <div class="card"><b>pop goes the weasel</b><span>попался, который кусался</span></div>
+        </div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a class="logo" href="#top"><span>Zootopia</span><span>English</span></a>
+  <p>© 2026 Zootopia English. Учебный проект по мотивам курсовой работы Юдиной Ю. А. (КемГУ, 2026).</p>
+  <p class="tiny">Фан-проект в образовательных целях. «Zootopia» © Walt Disney Animation Studios.</p>
+</footer>
+
+<script>
+const state = { level:'A', skill:'listening' };
+
+function applyState(){
+  document.querySelectorAll('.level-pill').forEach(b=>b.classList.toggle('active', b.dataset.level===state.level));
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active', b.dataset.skill===state.skill));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active', p.dataset.level===state.level && p.dataset.skill===state.skill));
+}
+document.querySelectorAll('.level-pill').forEach(b=>b.addEventListener('click',()=>{state.level=b.dataset.level;applyState();}));
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{state.skill=b.dataset.skill;applyState();}));
+document.querySelectorAll('a.level-card').forEach(a=>a.addEventListener('click',()=>{state.level=a.dataset.level;applyState();}));
+applyState();
+
+document.querySelectorAll('.check-btn').forEach(btn=>btn.addEventListener('click',()=>{
+  const ex = btn.closest('.exercise'); let total=0, ok=0;
+  ex.querySelectorAll('.gap-input').forEach(inp=>{
+    total++;
+    const acc = inp.dataset.accept.split('|').map(s=>s.trim().toLowerCase());
+    const v = inp.value.trim().toLowerCase().replace(/[.!]$/,'');
+    const good = acc.includes(v);
+    inp.classList.toggle('correct', good);
+    inp.classList.toggle('wrong', !good && v!=='');
+    if(good) ok++;
+  });
+  ex.querySelectorAll('.mcq').forEach(q=>{
+    total++;
+    const ans = q.dataset.answer;
+    q.querySelectorAll('label').forEach(l=>l.classList.remove('ok','bad'));
+    const sel = q.querySelector('input:checked');
+    const rightLabel = q.querySelector(`input[value="${ans}"]`).closest('label');
+    if(sel){ const lab = sel.closest('label');
+      if(sel.value===ans){ lab.classList.add('ok'); ok++; } else { lab.classList.add('bad'); rightLabel.classList.add('ok'); }
+    } else rightLabel.classList.add('ok');
+  });
+  const res = ex.querySelector('.result');
+  res.textContent = `Верно: ${ok} из ${total}`;
+  res.className = 'result ' + (ok===total ? 'good' : 'mid');
+}));
+document.querySelectorAll('.gap-input').forEach(i=>i.addEventListener('input',()=>i.classList.remove('correct','wrong')));
+
+const PAW_SVG = '<svg viewBox="0 0 64 64"><ellipse cx="32" cy="42" rx="14" ry="11"/><circle cx="13" cy="27" r="7"/><circle cx="25" cy="16" r="7"/><circle cx="39" cy="16" r="7"/><circle cx="51" cy="27" r="7"/></svg>';
+const heroEl = document.querySelector('.hero');
+let lastPX = 0, lastPY = 0, pawSide = 0;
+if (matchMedia('(hover:hover)').matches){
+  heroEl.addEventListener('mousemove', e=>{
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (e.target.closest('.level-card')) return;
+    if (Math.hypot(e.clientX-lastPX, e.clientY-lastPY) < 70) return;
+    lastPX = e.clientX; lastPY = e.clientY; pawSide ^= 1;
+    const p = document.createElement('span');
+    p.className = 'paw-trail';
+    p.innerHTML = PAW_SVG;
+    p.style.left = (e.clientX + (pawSide ? 10 : -10)) + 'px';
+    p.style.top  = (e.clientY + (pawSide ? -6 : 6)) + 'px';
+    p.style.setProperty('--r', (Math.random()*50 - 25) + 'deg');
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(), 1100);
+  });
+}
+
+const header = document.querySelector('.site-header');
+window.addEventListener('scroll',()=>header.classList.toggle('scrolled', window.scrollY>10));
+const nav = document.getElementById('nav');
+document.getElementById('burger').addEventListener('click',()=>nav.classList.toggle('open'));
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+</script>
+</body>
+</html>
